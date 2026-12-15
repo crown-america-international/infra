@@ -2,6 +2,8 @@
   server.backup.nixos = let
     hypervisor-host = "caisrv";
     hypervisor-tank = "maindata";
+    fileserver-host = "fileserver";
+    fileserver-tank = "filestorage";
   in
     {
       config,
@@ -21,23 +23,44 @@
           interval = "hourly";
           sshKey = config.sops.secrets.backup-ssh-key.path;
 
-          commands."${hypervisor-host}-data" = {
-            source = "backup@${hypervisor-host}:${hypervisor-tank}";
-            target = "${host.backup.dataset}/${hypervisor-host}/${hypervisor-tank}";
-            recursive = true;
-            sendOptions = "c"; # compressed send
-            recvOptions = "u o readonly=on"; # don't mount, keep the copy read-only
-            extraArgs = ["--no-sync-snap"]; # replicate sanoid's snapshots, don't create extra ones
-            localTargetAllow = [
-              "change-key"
-              "compression"
-              "create"
-              "mount"
-              "mountpoint"
-              "receive"
-              "rollback"
-              "readonly"
-            ];
+          commands = {
+            "${hypervisor-host}-data" = {
+              source = "backup@${hypervisor-host}:${hypervisor-tank}";
+              target = "${host.backup.dataset}/${hypervisor-host}/${hypervisor-tank}";
+              recursive = true;
+              sendOptions = "c"; # compressed send
+              recvOptions = "u o readonly=on"; # don't mount, keep the copy read-only
+              extraArgs = ["--no-sync-snap"]; # replicate sanoid's snapshots, don't create extra ones
+              localTargetAllow = [
+                "change-key"
+                "compression"
+                "create"
+                "mount"
+                "mountpoint"
+                "receive"
+                "rollback"
+                "readonly"
+              ];
+            };
+
+            "${fileserver-host}-data" = {
+              source = "backup@${fileserver-host}:${fileserver-tank}";
+              target = "${host.backup.dataset}/${fileserver-host}/${fileserver-tank}";
+              recursive = true;
+              sendOptions = "c"; # compressed send
+              recvOptions = "u o readonly=on"; # don't mount, keep the copy read-only
+              extraArgs = ["--no-sync-snap"]; # replicate sanoid's snapshots, don't create extra ones
+              localTargetAllow = [
+                "change-key"
+                "compression"
+                "create"
+                "mount"
+                "mountpoint"
+                "receive"
+                "rollback"
+                "readonly"
+              ];
+            };
           };
         };
 
@@ -59,6 +82,9 @@
         };
       };
 
-      programs.ssh.knownHosts."${hypervisor-host}".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKN0zI8gSzJ+AalsdG90iVjrlT44AGeQTf4YaiZM/Vbx";
+      programs.ssh.knownHosts = {
+        "${hypervisor-host}".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKN0zI8gSzJ+AalsdG90iVjrlT44AGeQTf4YaiZM/Vbx";
+        "${fileserver-host}".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFpQs2xx5G8oHYb5OpLgtEUwwLtZK/FgUobaGVAAsQd7";
+      };
     };
 }
