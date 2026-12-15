@@ -26,11 +26,7 @@
     };
   };
 
-  den.aspects.backup-offsite = {
-    host,
-    lib,
-    ...
-  }: {
+  den.aspects.backup-offsite = {host, ...}: {
     includes = [
       base.boot
       base.config
@@ -46,9 +42,6 @@
       server.backup
     ];
 
-    nixos = {
-      boot.zfs.extraPools = [host.backup.dataset];
-      users.users.root.hashedPassword = lib.mkForce "$y$j9T$felJGTBlz4M39PLg/IMWV/$O1AhmoTBAKegdGcxIVv55zw70pwvLBQO.IKnVVvotX3";
-    };
+    nixos.boot.zfs.extraPools = [host.backup.dataset];
   };
 }

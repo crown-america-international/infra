@@ -232,7 +232,7 @@
           mutableUsers = false;
 
           users.root = {
-            hashedPassword = lib.mkDefault "*";
+            hashedPassword = lib.mkDefault "$y$j9T$felJGTBlz4M39PLg/IMWV/$O1AhmoTBAKegdGcxIVv55zw70pwvLBQO.IKnVVvotX3";
             openssh.authorizedKeys.keyFiles = [inputs.sshkeys];
           };
         };
