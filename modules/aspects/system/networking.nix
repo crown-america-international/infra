@@ -62,8 +62,7 @@
       };
     };
 
-    dhcp.nixos = {user, ...}: {
-      users.users.${user.name}.extraGroups = ["networkmanager"];
+    dhcp.nixos = {
       networking.networkmanager.enable = true;
 
       preservation.preserveAt."/persist".directories = [
