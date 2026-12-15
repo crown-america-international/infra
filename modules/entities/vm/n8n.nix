@@ -17,7 +17,6 @@
 
   den.aspects.n8n = {
     includes = [
-      base.config.lxc
       hardware.amd.cpu
       base.config.libvirt
       base.networking.dhcp
