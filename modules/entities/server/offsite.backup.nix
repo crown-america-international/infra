@@ -10,16 +10,6 @@
 
     backup.dataset = "offsite-backup";
 
-    net = {
-      id = "4e98920e";
-      interface = "enp1s0f0np0";
-
-      v4 = {
-        addr = "192.168.0.25";
-        gateway = "192.168.0.1";
-      };
-    };
-
     proc = {
       cores = 2;
       threads = 4;
@@ -30,18 +20,22 @@
     zfs = {
       mode = "mirror";
       disks = {
-        a = "/dev/disk/by-id/nvme-Samsung_SSD_980_PRO_with_Heatsink_1TB_S6WSNS0W304802X";
-        b = "/dev/disk/by-id/nvme-Samsung_SSD_980_PRO_with_Heatsink_1TB_S6WSNS0W304810B";
+        a = "/dev/disk/by-id/ata-Samsung_SSD_870_EVO_500GB_S6PXNJ0W502007L";
+        b = "/dev/disk/by-id/ata-Samsung_SSD_870_EVO_500GB_S6PXNM0W405992H";
       };
     };
   };
 
-  den.aspects.backup-offsite = {host, ...}: {
+  den.aspects.backup-offsite = {
+    host,
+    lib,
+    ...
+  }: {
     includes = [
       base.boot
       base.config
       base.config.server
-      base.networking.bridge
+      base.networking.dhcp
       base.zfs.nh
 
       disks.zfs.disks
@@ -51,6 +45,10 @@
 
       server.backup
     ];
-    nixos.boot.zfs.extraPools = [host.backup.dataset];
+
+    nixos = {
+      boot.zfs.extraPools = [host.backup.dataset];
+      users.users.root.hashedPassword = lib.mkForce "$y$j9T$felJGTBlz4M39PLg/IMWV/$O1AhmoTBAKegdGcxIVv55zw70pwvLBQO.IKnVVvotX3";
+    };
   };
 }
