@@ -8,7 +8,7 @@
   den.hosts.x86_64-linux.n8n = {
     tailscale.tag = "nixos-server";
     net.id = "7740ef21";
-    zfs.disks.root = "/dev/vda";
+    zfs.disks.root = "/dev/sda";
 
     server = {
       subdomain = "n8n";
