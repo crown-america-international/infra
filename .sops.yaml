@@ -1,6 +1,7 @@
 keys:
   - &alex_yubikey1 age1yubikey1qglzhmag65vgzqch7d4cpn3krjtqusf48rgy6kruzk4pngn5vdd7zrdvt7g
   - &alex_yubikey2 age1yubikey1qfdy4mw7g8g7scn9zcveuqtxsj8h53dhj9lgpn78tknnd3p80c0tqp5w6r7
+  - &host_backup-onsite age1xc6p08j8xr77487ew3y0c6y5ezjahrwzyu0nacsazf4uhv0fhp9qrzgwsa
 creation_rules:
   # Explicit Matches must come before general matches!
   - path_regex: secrets/nextcloud.yaml$
@@ -8,6 +9,12 @@ creation_rules:
       - age:
           - *alex_yubikey1
           - *alex_yubikey2
+  - path_regex: secrets/backup.yaml$
+    key_groups:
+      - age:
+          - *alex_yubikey1
+          - *alex_yubikey2
+          - *host_backup-onsite
   - path_regex: secrets/mail/[^/]+\.yaml$
     key_groups:
       - age:
@@ -18,3 +25,4 @@ creation_rules:
       - age:
           - *alex_yubikey1
           - *alex_yubikey2
+          - *host_backup-onsite

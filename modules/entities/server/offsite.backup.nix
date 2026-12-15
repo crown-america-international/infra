@@ -2,6 +2,7 @@
   base,
   disks,
   hardware,
+  server,
   ...
 }: {
   den.hosts.x86_64-linux.backup-offsite = {
@@ -45,6 +46,8 @@
       disks.zfs.swap
 
       hardware.intel
+
+      server.backup
     ];
     nixos.boot.zfs.extraPools = ["offsite-backup"];
   };

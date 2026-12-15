@@ -1,17 +1,27 @@
-# Pull replication
-{
+{inputs, ...}: {
   server.backup.nixos = let
     hypervisor-host = "caisrv";
     hypervisor-tank = "maindata";
   in
-    {host, ...}: {
+    {
+      config,
+      host,
+      ...
+    }: {
+      sops.secrets.backup-ssh-key = {
+        sopsFile = "${inputs.self}/secrets/backup.yaml";
+        owner = config.services.syncoid.user; # "syncoid" by default
+        group = config.services.syncoid.group;
+        mode = "0400";
+      };
+
       services = {
         syncoid = {
           enable = true;
           interval = "hourly";
-          sshKey = "/var/lib/syncoid/id_ed25519"; # or a sops-nix secret path
+          sshKey = config.sops.secrets.backup-ssh-key.path;
 
-          commands."ubuntu-data" = {
+          commands."${hypervisor-host}-data" = {
             source = "backup@${hypervisor-host}:${hypervisor-tank}";
             target = "${host.backup.dataset}/${hypervisor-host}/${hypervisor-tank}";
             recursive = true;
@@ -41,6 +51,7 @@
             monthly = 12;
             yearly = 2;
           };
+
           datasets."${host.backup.dataset}/${hypervisor-host}" = {
             useTemplate = ["backup"];
             recursive = true;
