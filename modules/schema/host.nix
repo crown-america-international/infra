@@ -55,6 +55,13 @@ in {
           };
         };
 
+        backup = {
+          dataset = lib.mkOption {
+            type = lib.types.str;
+            default = "";
+          };
+        };
+
         build = {
           cache = lib.mkOption {
             type = lib.types.str;

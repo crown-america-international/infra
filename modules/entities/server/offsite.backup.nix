@@ -8,6 +8,8 @@
   den.hosts.x86_64-linux.backup-offsite = {
     graphics.driver = "i915";
 
+    backup.dataset = "offsite-backup";
+
     net = {
       id = "4e98920e";
       interface = "enp1s0f0np0";
@@ -34,7 +36,7 @@
     };
   };
 
-  den.aspects.backup-offsite = {
+  den.aspects.backup-offsite = {host, ...}: {
     includes = [
       base.boot
       base.config
@@ -49,6 +51,6 @@
 
       server.backup
     ];
-    nixos.boot.zfs.extraPools = ["offsite-backup"];
+    nixos.boot.zfs.extraPools = [host.backup.dataset];
   };
 }
