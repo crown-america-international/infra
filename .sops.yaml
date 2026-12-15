@@ -5,6 +5,11 @@ keys:
   - &host_backup-offsite age1udkpajy7ejksnyuk4kr9mf7zuy5lej2nd7c2rmsj7rvgwsmy8u2qxypj42
 creation_rules:
   # Explicit Matches must come before general matches!
+  - path_regex: secrets/n8n.yaml$
+    key_groups:
+      - age:
+          - *alex_yubikey1
+          - *alex_yubikey2
   - path_regex: secrets/nextcloud.yaml$
     key_groups:
       - age:

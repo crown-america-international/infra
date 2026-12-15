@@ -49,9 +49,16 @@
     nixos = {host, ...}: let
       fqdn = "${host.server.subdomain}.${host.server.domain}";
     in {
+      security.acme = {
+        acceptTerms = true;
+        defaults.email = "alex.coukoulis@${host.server.domain}";
+      };
+
       services.nginx = {
         enable = true;
         recommendedTlsSettings = true;
+        recommendedGzipSettings = true;
+        recommendedOptimisation = true;
         sslProtocols = "TLSv1.3";
 
         virtualHosts."${fqdn}" = {
