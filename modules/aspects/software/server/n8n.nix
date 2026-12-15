@@ -28,7 +28,7 @@
         backend = "docker";
         containers.n8n = {
           image = "docker.n8n.io/n8nio/n8n:latest"; # pin a version in practice
-          ports = ["127.0.0.1:${toString host.server.proxy-port}"];
+          ports = ["127.0.0.1:${toString host.server.proxy-port}:${toString host.server.proxy-port}"];
           volumes = ["/var/lib/n8n:/home/node/.n8n"];
           environmentFiles = [config.sops.templates.n8n-env.path];
           environment = {

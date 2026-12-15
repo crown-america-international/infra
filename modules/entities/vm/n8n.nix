@@ -21,6 +21,7 @@
       hardware.amd.cpu
       base.config.libvirt
       base.networking.dhcp
+      base.virtualisation.docker
       disks.zfs.disks
       server.n8n
     ];
