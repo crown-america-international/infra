@@ -247,7 +247,7 @@ in {
         samba = {
           domain = lib.mkOption {
             type = lib.types.str;
-            default = "SAMBA";
+            default = "LOCAL";
           };
 
           realm = lib.mkOption {

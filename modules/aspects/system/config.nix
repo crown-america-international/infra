@@ -22,6 +22,7 @@
       base.networking.tailscale
 
       client.monitoring
+      client.samba
 
       den.batteries.hostname
     ];
