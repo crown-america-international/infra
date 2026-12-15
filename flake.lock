@@ -353,6 +353,7 @@
         "nixpkgs": "nixpkgs_2",
         "preservation": "preservation",
         "sops-nix": "sops-nix",
+        "sshkeys": "sshkeys",
         "treefmt-nix": "treefmt-nix_2"
       }
     },
@@ -395,6 +396,18 @@
         "owner": "Mic92",
         "repo": "sops-nix",
         "type": "github"
+      }
+    },
+    "sshkeys": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-MCnPTsrZgq4WuM3aZ6q4FYffMzHHaKq1hGFVY7cszfU=",
+        "type": "file",
+        "url": "https://github.com/DeagledSmeagol.keys"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/DeagledSmeagol.keys"
       }
     },
     "treefmt-nix": {

@@ -217,12 +217,7 @@
         lib,
         pkgs,
         ...
-      }: let
-        sshKeysFile = builtins.fetchurl {
-          url = "https://github.com/DeagledSmeagol.keys";
-          sha256 = "1ckwchzhm5bvzx0h5xkmkyfzd0hn11kb683ln9ccqzzi457rknaz";
-        };
-      in {
+      }: {
         # Allow root logins
         services.openssh = {
           enable = true;
@@ -238,9 +233,7 @@
 
           users.root = {
             hashedPassword = lib.mkDefault "*";
-            openssh.authorizedKeys.keys = map (
-              k: ''from="100.64.0.0/10,fd7a:115c:a1e0::/48",restrict,pty ${k}''
-            ) [sshKeysFile];
+            openssh.authorizedKeys.keyFiles = [inputs.sshkeys];
           };
         };
       };

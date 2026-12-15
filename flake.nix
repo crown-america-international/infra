@@ -10,6 +10,11 @@
     import-tree.url = "github:vic/import-tree";
     preservation.url = "github:nix-community/preservation";
 
+    sshkeys = {
+      url = "https://github.com/DeagledSmeagol.keys";
+      flake = false;
+    };
+
     bootvine = {
       url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
