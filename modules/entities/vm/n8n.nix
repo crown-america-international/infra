@@ -7,8 +7,18 @@
 }: {
   den.hosts.x86_64-linux.n8n = {
     tailscale.tag = "nixos-server";
-    net.id = "7740ef21";
     zfs.disks.root = "/dev/sda";
+
+    net = {
+      id = "7740ef21";
+      interface = "enp1s0";
+      v6.addr = "2605:a601:f203:cb04::e5";
+
+      v4 = {
+        addr = "23.228.162.229";
+        gateway = "23.228.162.225";
+      };
+    };
 
     server = {
       subdomain = "n8n";
@@ -20,7 +30,7 @@
     includes = [
       hardware.amd.cpu
       base.config.libvirt
-      base.networking.dhcp
+      base.networking.static
       base.virtualisation.docker
       disks.zfs.disks
       server.n8n

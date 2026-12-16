@@ -13,6 +13,7 @@
     net = {
       id = "4a98920e";
       interface = "enp1s0f0np0";
+      v6.addr = "2605:a601:f203:cb00::19";
 
       v4 = {
         addr = "192.168.0.25";
