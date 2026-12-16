@@ -13,6 +13,9 @@
     }: let
       fqdn = "${host.server.subdomain}.${host.server.domain}";
     in {
+      preservation.preserveAt."/persist".directories = [
+        "/var/lib/n8n"
+      ];
       sops = {
         secrets.n8n-encryption-key = {
           sopsFile = "${inputs.self}/secrets/n8n.yaml";
