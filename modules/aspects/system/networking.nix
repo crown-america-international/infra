@@ -3,7 +3,10 @@
     firewall.nixos.networking.nftables.enable = true;
 
     static = {
-      includes = with base.networking.static; [ipv4];
+      includes = with base.networking.static; [
+        ipv4
+        ipv6
+      ];
 
       ipv4.nixos = {host, ...}: {
         networking.interfaces.${host.net.interface} = {
@@ -16,11 +19,37 @@
         };
       };
 
+      ipv6.nixos = {
+        host,
+        lib,
+        ...
+      }: {
+        networking.interfaces.${host.net.interface} = {
+          ipv6.addresses = [
+            {
+              address = host.net.v6.addr;
+              prefixLength = host.net.v6.prefix;
+            }
+          ];
+        };
+
+        boot.kernel.sysctl = {
+          "net.ipv6.conf.${host.net.interface}.accept_ra" = 2; # accept RA (2 = even if forwarding is on)
+          "net.ipv6.conf.${host.net.interface}.autoconf" = 0; # don't make SLAAC addresses
+          "net.ipv6.conf.${host.net.interface}.use_tempaddr" = lib.mkForce 0;
+        };
+      };
+
       nixos = {host, ...}: {
         networking = {
           useDHCP = false;
           interfaces.${host.net.interface}.useDHCP = false;
           defaultGateway = host.net.v4.gateway;
+
+          nameservers = [
+            host.net.v4.dns.primary
+            host.net.v4.dns.secondary
+          ];
         };
       };
     };
@@ -28,7 +57,10 @@
     bridge = let
       bridgeName = "br0";
     in {
-      includes = with base.networking.bridge; [ipv4];
+      includes = with base.networking.bridge; [
+        ipv4
+        ipv6
+      ];
 
       ipv4.nixos = {host, ...}: {
         networking.interfaces."${bridgeName}" = {
@@ -38,6 +70,27 @@
               prefixLength = host.net.v4.prefix;
             }
           ];
+        };
+      };
+
+      ipv6.nixos = {
+        host,
+        lib,
+        ...
+      }: {
+        networking.interfaces.${bridgeName} = {
+          ipv6.addresses = [
+            {
+              address = host.net.v6.addr;
+              prefixLength = host.net.v6.prefix;
+            }
+          ];
+        };
+
+        boot.kernel.sysctl = {
+          "net.ipv6.conf.${bridgeName}.accept_ra" = 2; # accept RA (2 = even if forwarding is on)
+          "net.ipv6.conf.${bridgeName}.autoconf" = 0; # don't make SLAAC addresses
+          "net.ipv6.conf.${bridgeName}.use_tempaddr" = lib.mkForce 0;
         };
       };
 

@@ -164,10 +164,7 @@ in {
 
             prefix = lib.mkOption {
               default = 64;
-              type = lib.types.ints.between [
-                0
-                128
-              ];
+              type = lib.types.int;
             };
           };
         };
