@@ -26,24 +26,12 @@
     };
   };
 
-  den.aspects.n8n = {
-    includes = [
-      hardware.amd.cpu
-      base.config.libvirt
-      base.networking.static
-      base.virtualisation.docker
-      disks.zfs.disks
-      server.n8n
-    ];
-    nixos = {
-      networking.interfaces.ens3 = {
-        ipv6.addresses = [
-          {
-            address = "2605:a601:f203:cb04::e5";
-            prefixLength = 64;
-          }
-        ];
-      };
-    };
-  };
+  den.aspects.n8n.includes = [
+    hardware.amd.cpu
+    base.config.libvirt
+    base.networking.static
+    base.virtualisation.docker
+    disks.zfs.disks
+    server.n8n
+  ];
 }
