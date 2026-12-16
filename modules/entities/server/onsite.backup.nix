@@ -12,7 +12,7 @@
 
     net = {
       id = "4a98920e";
-      interface = "enp1s0f0np0";
+      interface = "bond0";
       v6.addr = "2605:a601:f203:cb00::19";
 
       v4 = {
@@ -52,6 +52,21 @@
 
       server.backup
     ];
-    nixos.boot.zfs.extraPools = [host.backup.dataset];
+
+    nixos = {
+      boot.zfs.extraPools = [host.backup.dataset];
+      networking.bonds.bond0 = {
+        interfaces = [
+          "enp1s0f0np0"
+          "enp0s31f6"
+        ];
+
+        driverOptions = {
+          mode = "active-backup"; # LACP; the switch ports must be configured for it
+          miimon = "100"; # link check interval in ms
+          primary = "enp1s0f0np0";
+        };
+      };
+    };
   };
 }
