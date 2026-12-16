@@ -9,6 +9,10 @@
     binduser = "sshkeyget";
     bindpass = "SSHkeyg3t";
   in {
+    preservation.preserveAt."/persist".directories = [
+      "/var/lib/samba"
+    ];
+
     security = {
       krb5 = {
         enable = true;
