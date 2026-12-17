@@ -40,6 +40,8 @@
             N8N_PORT = "${toString host.server.proxy-port}";
             WEBHOOK_URL = "https://${fqdn}/";
             N8N_PROXY_HOPS = "1"; # trust X-Forwarded-* from nginx
+            N8N_COMMUNITY_PACKAGES_ENABLED = "true";
+            N8N_UNVERIFIED_PACKAGES_ENABLED = "true";
             GENERIC_TIMEZONE = config.time.timeZone;
             TZ = config.time.timeZone;
           };
