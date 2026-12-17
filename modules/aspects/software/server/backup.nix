@@ -43,9 +43,28 @@
               ];
             };
 
-            "${fileserver-host}-data" = {
-              source = "backup@${fileserver-host}:${fileserver-tank}";
-              target = "${host.backup.dataset}/${fileserver-host}/${fileserver-tank}";
+            "${fileserver-host}-data-smb" = {
+              source = "backup@${fileserver-host}:${fileserver-tank}/smb";
+              target = "${host.backup.dataset}/${fileserver-host}/${fileserver-tank}/smb";
+              recursive = true;
+              sendOptions = "c"; # compressed send
+              recvOptions = "u o readonly=on"; # don't mount, keep the copy read-only
+              extraArgs = ["--no-sync-snap"]; # replicate sanoid's snapshots, don't create extra ones
+              localTargetAllow = [
+                "change-key"
+                "compression"
+                "create"
+                "mount"
+                "mountpoint"
+                "receive"
+                "rollback"
+                "readonly"
+              ];
+            };
+
+            "${fileserver-host}-data-users" = {
+              source = "backup@${fileserver-host}:${fileserver-tank}/users";
+              target = "${host.backup.dataset}/${fileserver-host}/${fileserver-tank}/users";
               recursive = true;
               sendOptions = "c"; # compressed send
               recvOptions = "u o readonly=on"; # don't mount, keep the copy read-only
