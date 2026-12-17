@@ -40,7 +40,12 @@
         };
       };
 
-      nixos = {host, ...}: {
+      nixos = {
+        config,
+        host,
+        lib,
+        ...
+      }: {
         networking = {
           useDHCP = false;
           interfaces.${host.net.interface}.useDHCP = false;
@@ -50,6 +55,11 @@
             host.net.v4.dns.primary
             host.net.v4.dns.secondary
           ];
+        };
+
+        services.samba.settings.global = lib.mkIf config.services.samba.enable {
+          interfaces = "lo ${host.net.interface}";
+          "bind interfaces only" = "yes";
         };
       };
     };
@@ -94,7 +104,12 @@
         };
       };
 
-      nixos = {host, ...}: {
+      nixos = {
+        config,
+        host,
+        lib,
+        ...
+      }: {
         boot.kernel.sysctl = {
           "net.bridge.bridge-nf-call-iptables" = 0;
           "net.bridge.bridge-nf-call-ip6tables" = 0;
@@ -111,6 +126,11 @@
             host.net.v4.dns.primary
             host.net.v4.dns.secondary
           ];
+        };
+
+        services.samba.settings.global = lib.mkIf config.services.samba.enable {
+          interfaces = "lo ${bridgeName}";
+          "bind interfaces only" = "yes";
         };
       };
     };
