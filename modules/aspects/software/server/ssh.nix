@@ -29,11 +29,13 @@
       };
     };
 
-    # Allow Prometheus metrics collection over tailscale only!
-    networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts =
-      config.services.openssh.ports
-      ++ [
+    networking.firewall = {
+      allowedTCPPorts = config.services.openssh.ports;
+
+      #Prometheus collection over tailscale only
+      interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [
         config.services.prometheus.exporters.fail2ban.port
       ];
+    };
   };
 }

@@ -222,7 +222,8 @@
         # Allow root logins
         services.openssh = {
           enable = true;
-          settings.PermitRootLogin = "prohibit-password";
+          # settings.PermitRootLogin = "prohibit-password";
+          settings.PermitRootLogin = "no";
           settings.PasswordAuthentication = lib.mkDefault false;
         };
 
